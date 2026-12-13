@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pholio Camera: Privacy policy</title>
-<meta name="description" content="What data the Pholio website and the Pholio app use, and why.">
+<meta name="description" content="What data the Pholio app and website use, where it lives, and why.">
 <link rel="icon" href="assets/appicon-512.png">
 <!-- publish.sh refuses to ship this page while it still has placeholder markers. -->
 <style>
@@ -22,21 +22,69 @@ h1{ font-size:clamp(34px, 6vw, 48px); line-height:1.08; letter-spacing:-.02em; m
 .updated{ color:var(--text-2); margin:0 0 32px; font-size:15px; }
 .lede{ font-size:19px; }
 h2{ font-size:22px; letter-spacing:-.01em; margin:44px 0 10px; padding-top:28px; border-top:1px solid var(--line); }
+h3{ font-size:18px; margin:28px 0 8px; }
 p, li{ color:var(--text-2); }
 p strong, li strong{ color:var(--text); font-weight:600; }
 ul{ padding-left:1.2em; margin:0; }
 li{ margin:0 0 10px; }
 a{ color:var(--orange); text-underline-offset:2px; }
-footer{ max-width:640px; margin:0 auto; padding:0 0 48px; color:var(--text-2); font-size:14px; }
+footer{ max-width:640px; margin:0 auto; padding:0 0 48px; color:var(--text-2); font-size:14px; display:flex; flex-wrap:wrap; gap:8px 20px; }
+footer a{ color:var(--text-2); }
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="index.html"><img src="assets/appicon-512.png" alt="">Pholio</a>
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated September 26, 2026</p>
+  <p class="updated">Last updated December 8, 2026</p>
 
-  <p class="lede">Pholio is made by Cata Sandro, an independent developer. This page explains what data the Pholio website and the Pholio app use, and why. The short version: the app never collects your photos or any personal data, and the website keeps your email only if you join the waitlist.</p>
+  <p class="lede">Pholio Camera ("Pholio") is made by Ionel Catalin Sandru, an independent developer in Bucharest, Romania. This page explains what data the Pholio app and the pholio.cam website use, where it lives, and why.</p>
+  <p><strong>The short version:</strong> we never receive your photos. They're saved into Apple Photos on your iPhone. If you use a shared album, its photos go through Apple's iCloud to the people in it, and we can't see them there either. The only data that reaches us, through RevenueCat, is an anonymous record of your purchases. The website keeps your email only if you join the waitlist.</p>
+
+  <h2>The app</h2>
+
+  <h3>What we don't collect</h3>
+  <ul>
+    <li><strong>No account.</strong> There's no Pholio account or sign-up, and no Pholio server that receives your photos, videos, album names or edits.</li>
+    <li><strong>No analytics, ads or tracking.</strong> The app contains no analytics, advertising or crash-reporting SDKs. It doesn't use the Apple advertising identifier or track you across other companies' apps and websites. We never sell personal data.</li>
+  </ul>
+
+  <h3>Permissions</h3>
+  <ul>
+    <li><strong>Camera</strong>, to take photos and record videos.</li>
+    <li><strong>Microphone</strong> (optional), for sound in videos.</li>
+    <li><strong>Photo library</strong>, to save your photos and videos into albums and show them in Pholio.</li>
+    <li><strong>Notifications</strong> (optional), only if you use shared albums: to tell you when someone adds photos or joins.</li>
+  </ul>
+  <p>Pholio never asks for your location and doesn't add it to the photos it takes. You can change any permission in Settings at any time.</p>
+
+  <h3>Stored on your iPhone</h3>
+  <ul>
+    <li><strong>Album data.</strong> An on-device database keeps your album names and which photos belong to which album.</li>
+    <li><strong>Recovery.</strong> So you can bring your albums back after a reinstall or on a new iPhone, Pholio keeps album names, and the links between your shared albums and iCloud, in your iPhone's keychain. It doesn't sync it to iCloud Keychain. It's included in your encrypted device backup and moves with a transfer to a new iPhone.</li>
+    <li><strong>Edits</strong> are saved to Apple Photos as revertible changes.</li>
+  </ul>
+
+  <h3>Shared albums</h3>
+  <p>Shared albums are optional and run on Apple's iCloud (CloudKit). Apple stores this data in the iCloud accounts of the people involved, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We, the developer, can't see or access any of it.</p>
+  <ul>
+    <li><strong>What's shared.</strong> The album's name and the photos and videos taken into it in Pholio after it was shared, as full original files with their photo metadata. Each one also records who added it and when.</li>
+    <li><strong>Where it's stored.</strong> In the iCloud account of the person who shared the album, where it counts toward their iCloud storage. From there it syncs to the people who joined, and Pholio saves it into each member's Apple Photos.</li>
+    <li><strong>Who sees it.</strong> Everyone in the album sees its photos and videos, and the names of the other members as their Apple Account shares them. If the owner chooses "anyone with the link", anyone who gets the link can join.</li>
+    <li><strong>Invites.</strong> An invite is a link. When you send it with Messages, WhatsApp, email or another app, that app carries the link, the album name and a small preview of the album's newest photo, under its own privacy policy.</li>
+    <li><strong>Ending it.</strong> A member can leave at any time, and the owner can remove people or stop sharing. Stopping deletes the album from iCloud. Photos already saved into someone's Apple Photos stay there, as with any photo shared with them.</li>
+    <li><strong>Notifications.</strong> Apple's push service tells Pholio when a shared album changes. The notifications you see are created on your iPhone.</li>
+  </ul>
+
+  <h3>Purchases and RevenueCat</h3>
+  <p>Pholio Pro is an App Store subscription, and Apple processes all payments. We never receive your name, email address or payment details. Pholio uses one third-party service, RevenueCat, to verify purchases, unlock Pro, show the paywall and restore purchases. RevenueCat receives:</p>
+  <ul>
+    <li>an anonymous ID created on your device, which contains no name or email;</li>
+    <li>App Store transaction details: product, price, currency, dates and transaction IDs;</li>
+    <li>basic app and device details: app and iOS version, device model, locale and storefront country;</li>
+    <li>the IP address of the request, as with any internet connection.</li>
+  </ul>
+  <p>RevenueCat processes this for us under <a href="https://www.revenuecat.com/privacy">its privacy policy</a>, and may do so outside the European Union with the safeguards that policy describes. We use it only to provide and support your purchase.</p>
 
   <h2>The website</h2>
   <ul>
@@ -54,21 +102,22 @@ footer{ max-width:640px; margin:0 auto; padding:0 0 48px; color:var(--text-2); f
     <li><strong>How long.</strong> We keep your email until you ask us to remove it.</li>
   </ul>
 
-  <h2>The app</h2>
-  <ul>
-    <li><strong>Your photos stay yours.</strong> Pholio saves your photos and videos into Apple Photos and shows them from there. They never leave your iPhone because of Pholio, and we never see them.</li>
-    <li><strong>No account, analytics or ads.</strong></li>
-    <li><strong>Permissions.</strong> Pholio asks for the camera, the microphone (for video sound) and your photo library, only to take, save and show your photos and videos. It never uses your location.</li>
-    <li><strong>Album names.</strong> So you can bring your albums back after a reinstall, Pholio keeps their names in your iPhone's keychain. They stay on the device.</li>
-    <li><strong>Purchases.</strong> You pay through Apple. Pholio uses RevenueCat to check what you've bought, so it receives an anonymous ID the app creates and the details of your purchases. It never receives your name, email or photos. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</li>
-  </ul>
+  <h2>Legal basis and retention</h2>
+  <p>We're based in the EU, so the GDPR applies. We process purchase information to provide the subscription you bought (Article 6(1)(b)) and to confirm purchases are genuine (our legitimate interest, Article 6(1)(f)). We process waitlist emails with your consent (Article 6(1)(a)).</p>
+  <p>RevenueCat keeps purchase records as long as needed to support your subscription. Your album database is removed when you delete the app. Everything in shared albums stays in iCloud until the owner stops sharing or deletes the album.</p>
+
+  <h2>Children</h2>
+  <p>Pholio isn't directed at children under 13, and we don't knowingly collect personal data from children. If you think a child has given us personal data, contact us and we'll delete it.</p>
 
   <h2>Your rights</h2>
-  <p>You can ask to see, correct or delete the data we hold about you, and you can withdraw your consent at any time. Write to <a href="mailto:hello@pholio.cam">hello@pholio.cam</a>. If you think we've handled your data wrongly, you can also complain to your local data protection authority.</p>
+  <p>You can ask to see, correct, delete or receive a copy of the data we hold about you, object to processing based on our legitimate interest, and withdraw consent at any time. Write to <a href="mailto:hello@pholio.cam">hello@pholio.cam</a>. Because the purchase data is anonymous, we may need a detail from you to find it, such as the User ID shown in Pholio's Settings. You can also complain to a data protection authority, such as Romania's ANSPDCP or the one where you live.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, we'll update this page and the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Ionel Catalin Sandru, Bucharest, Romania · <a href="mailto:hello@pholio.cam">hello@pholio.cam</a></p>
 </main>
-<footer>© 2026 Pholio. Photo + Folder.</footer>
+<footer><span>© 2026 Pholio. Photo + Folder.</span><a href="terms.html">Terms of use</a><a href="support.html">Support</a></footer>
 </body>
 </html>
