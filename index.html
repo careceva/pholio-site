@@ -14,8 +14,12 @@
 <meta property="og:image:alt" content="Pholio app icon">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pholio.cam/assets/og-share.png">
+<meta property="og:url" content="https://pholio.cam/">
+<link rel="canonical" href="https://pholio.cam/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
+<!-- Launch switch: publish.sh keeps the [soon] blocks and drops the [live] ones until APP_LIVE=true,
+     then the other way round. [live] blocks sit inside a comment, so they never render in a preview. -->
 <link rel="icon" href="assets/appicon-180.png">
 <link rel="apple-touch-icon" href="assets/appicon-180.png">
 <!-- Visit counts (Umami Cloud) are off until the site has its Umami website ID. The tag and the matching
@@ -117,6 +121,11 @@ h2 em{ font-family:var(--font-display); font-style:italic; font-weight:600; lett
 .store-mark svg{ flex:none; }
 .store-mark .sb-top{ display:block; font-size:11.5px; font-weight:500; color:var(--text-2); letter-spacing:.02em; line-height:1.25; }
 .store-mark .sb-bottom{ display:block; font-size:21px; font-weight:600; letter-spacing:-.01em; line-height:1.15; color:#fff; }
+/* Apple's official "Download on the App Store" badge (assets/app-store-badge.svg, from developer.apple.com), shown once
+   the app is live. Apple's rules: their artwork only, unaltered, at least 40px tall, a quarter of its height clear around it. */
+.appstore-badge{ display:inline-flex; flex:none; border-radius:9px; transition:transform .16s var(--ease-out); }
+.appstore-badge:active{ transform:scale(.97); }
+.appstore-badge img{ display:block; width:auto; height:48px; }
 
 .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
 .reveal.in{ opacity:1; transform:none; }
@@ -199,6 +208,9 @@ h2 em{ font-family:var(--font-display); font-style:italic; font-weight:600; lett
   .hero h1{ grid-row:3; }
   .hero .oneliner{ grid-row:4; margin-top:8px; margin-bottom:24px; font-size:17px; font-weight:500; color:rgba(255,255,255,.72); text-wrap:balance; }
   .hero .btn-orange{ grid-row:5; margin-top:2px; margin-bottom:26px; }
+  /* once live, the band's one button is the App Store badge */
+  .hero .appstore-badge{ grid-row:5; margin-top:2px; margin-bottom:26px; }
+  .hero .appstore-badge ~ .btn-orange{ display:none; }
   .hero-plans{ display:none; }
   /* play/pause, top-right under the nav pill: a 36px disc in a 44px hit area */
   .hero-pause{
@@ -1142,7 +1154,7 @@ h2 em{ font-family:var(--font-display); font-style:italic; font-weight:600; lett
 /* ============================================================ PRICING (light) */
 .pricing-section{ padding:var(--section-pad) 0; background:#f5f5f7; color:#1d1d1f; }
 .pricing-head{ text-align:center; margin-bottom:14px; }
-.pricing-sub{ text-align:center; margin-inline:auto; margin-bottom:56px; color:rgba(29,29,31,.72); font-size:var(--fs-lg); max-width:30em; }
+.pricing-sub{ text-align:center; margin-inline:auto; margin-bottom:56px; color:rgba(29,29,31,.72); font-size:var(--fs-lg); max-width:30em; text-wrap:balance; }
 .pricing-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; align-items:stretch; max-width:1020px; margin-inline:auto; padding:0 24px; }
 .price-card{ padding:36px 30px 34px; border-radius:var(--r-card); display:flex; flex-direction:column; background:#fff; border:1px solid rgba(0,0,0,.08); box-shadow:0 12px 32px rgba(0,0,0,.06); }
 .price-card.featured{ border-color:rgba(189,73,26,.55); box-shadow:0 20px 50px rgba(0,0,0,.10); }
@@ -1163,6 +1175,7 @@ h2 em{ font-family:var(--font-display); font-style:italic; font-weight:600; lett
 .final h2{ margin-bottom:14px; }
 .final .oneliner{ margin:0 auto 40px; color:rgba(29,29,31,.72); text-align:center; text-wrap:balance; }
 .final .store-badge{ border-color:#0b0b0c; box-shadow:0 10px 30px rgba(0,0,0,.16); }
+.final .appstore-badge img{ width:auto; height:54px; margin:0; border-radius:0; box-shadow:none; }
 .final .hero-ctas{ justify-content:center; margin-top:0; }
 
 /* waitlist — one capsule, the button docked inside it; the form and its thank-you share one
@@ -1328,7 +1341,6 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
     <h1 class="reveal in">The album comes first.</h1>
     <p class="oneliner reveal in" data-delay="1">The camera that files every photo as you take it.</p>
     <div class="hero-ctas reveal in" data-delay="2">
-      <!-- Swap for the official linked App Store badge at launch -->
       <span class="store-mark" role="img" aria-label="Coming soon to the App Store">
         <svg width="30" height="36" viewBox="0 0 26 30" fill="#fff" aria-hidden="true"><path d="M21.6 15.9c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.3-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-4-1-2 0-3.9 1.2-5 3-2.1 3.7-.5 9.1 1.5 12.1 1 1.5 2.2 3.1 3.8 3 1.5-.1 2.1-1 3.9-1 1.8 0 2.4 1 4 1 1.6 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.3 1.7-3.4-.1-.1-3.2-1.3-3.2-4.8zM18.6 6.6c.8-1 1.4-2.4 1.2-3.8-1.2 0-2.7.8-3.5 1.8-.8.9-1.5 2.3-1.3 3.7 1.4.1 2.8-.7 3.6-1.7z"/></svg>
         <span>
@@ -1338,7 +1350,7 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
       </span>
       <a class="btn btn-orange" href="#camera">See how it works</a>
     </div>
-    <p class="hero-plans reveal in" data-delay="2"><span class="nobr">Free with 3 albums</span> · <span class="nobr">Pholio+ $19.99/year or $39.99 once</span></p>
+    <p class="hero-plans reveal in" data-delay="2"><span class="nobr">Free with 3 albums</span> · <span class="nobr">Pholio Pro $19.99/year or $3.99/month</span></p>
   </div>
 </header>
 
@@ -1380,9 +1392,11 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
               <span class="hl-acc" aria-hidden="true">
                 <span class="acc-lock"><svg class="acc-lock-solo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a5 5 0 0 0-5 5V10h-.5A2.5 2.5 0 0 0 4 12.5v7A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7a2.5 2.5 0 0 0-2.5-2.5H17V7.5a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0V10H9V7.5z"/></svg></span>
               </span>
-              <h3>100% local.</h3>
-              <p>All photos and videos are saved to your iPhone's&nbsp;library.</p>
-              <!-- True to the app: no network code of its own (RevenueCat only handles purchases), no login, no analytics or ad SDKs.
+              <h3>Private by design.</h3>
+              <p>Every photo and video is saved to your iPhone's library, and never sent to&nbsp;us.</p>
+              <!-- True to the app: no server of its own (RevenueCat only handles purchases; shared albums sync through the
+                   owner's iCloud, which the developer can't access), no login, no analytics or ad SDKs. Not "100% local":
+                   shared-album photos do leave the phone, for iCloud.
                    "Works offline": capture, saving and browsing need no network; iCloud-only originals download through iOS, as in Photos -->
               <ul class="hl-facts">
                 <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Works offline</li>
@@ -1531,7 +1545,7 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
            servers and keeps no copies. Invitees open the link in Pholio,
            joined albums don't count toward the free cap (Album.joinedFromInvite). Only photos and videos taken in Pholio
            after sharing starts go to the album, so the copy only ever speaks of new photos. -->
-      <p class="tut-more reveal" data-delay="2">Pholio stores nothing. Sharing runs on your iCloud, and every photo lands in Apple&nbsp;Photos. Everyone in the album needs Pholio, and joining is&nbsp;free.</p>
+      <p class="tut-more reveal" data-delay="2">Pholio stores nothing. Sharing runs on the album owner's iCloud, and every photo lands in Apple&nbsp;Photos. Everyone in the album needs Pholio, and joining is&nbsp;free.</p>
     </div>
     <div class="tut-media reveal" data-delay="1" id="shareMedia">
       <div class="tut-view"><div class="tut-zoom" id="shareZoom">
@@ -1671,7 +1685,9 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
      the album out; the ··· menu adds it back. The card beside it is the bar itself. -->
 <section class="albums-section" id="albums" aria-label="Bring the albums you already have">
   <h2 class="albums-head reveal">Bring the albums you <em>already</em> have.</h2>
-  <p class="oneliner albums-sub reveal" data-delay="1">No starting over. Open Pholio for the first time and every album you made in Apple Photos is waiting in the Pholio bar.</p>
+  <!-- True to onboarding's import step (ImportAlbumsView): it lists the user's own Photos albums, unselected; the free
+       plan takes up to 3 (Monetization.freeAlbumCap), more opens the paywall. -->
+  <p class="oneliner albums-sub reveal" data-delay="1">No starting over. The first time you open Pholio, it lists the albums you made in Apple Photos. Pick the ones you want in the Pholio bar: 3&nbsp;on the free plan, all of them with Pholio&nbsp;Pro.</p>
 
   <div class="imp-grid">
     <div class="imp-stage reveal">
@@ -1697,7 +1713,7 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
     </div>
 
     <div class="imp-side reveal" data-delay="1">
-      <h3>All in the bar. <span class="nobr">Your call what stays.</span></h3>
+      <h3>In the bar or out. <span class="nobr">Your call.</span></h3>
       <p>Tap the Pholio mark on an album to take it out of the Pholio bar. The album isn't deleted, and you can add it back from the More button in its other corner.</p>
       <div class="imp-bar" id="impBar">
         <img class="imp-bar-img" id="impBarImg" src="assets/family-cover.jpg" alt="" draggable="false">
@@ -1715,7 +1731,7 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
       </div>
       <ul class="imp-facts">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Nothing is copied or moved.</b> They're the same albums, with the same photos.</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Your own albums come in.</b> Pholio leaves out the ones apps like WhatsApp and Instagram make.</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Only your own albums.</b> Pholio leaves out the ones apps like WhatsApp and Instagram make.</span></li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Reinstall anytime.</b> Pholio remembers your albums and offers to bring them back.</span></li>
       </ul>
     </div>
@@ -1726,21 +1742,23 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
 <!-- ================= PRICING ================= -->
 <section class="pricing-section" id="pricing" aria-label="Pricing">
   <h2 class="pricing-head reveal">Start free. <span class="nobr">No time limit.</span></h2>
-  <p class="pricing-sub reveal" data-delay="1">Every camera feature is free. Pay only when you want a fourth&nbsp;album.</p>
+  <!-- Prices as set in App Store Connect (USA), checked 2026-12-13: pholio.pro.yearly $19.99 with a 1-week free trial
+       in every territory, pholio.pro.monthly $3.99 with no trial. No lifetime product. -->
+  <p class="pricing-sub reveal" data-delay="1">Every camera feature is free. Pay only when you want a fourth album of your&nbsp;own.</p>
   <div class="pricing-grid">
     <div class="price-card reveal">
       <p class="price-plan">Free</p>
       <p class="price-amount">$0</p>
       <p class="price-note">Free forever</p>
       <ul class="price-features">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 albums</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Photo, Video, and Portrait</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 albums, plus any you join</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Photo, Video and Portrait</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>All 11 film looks</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Editor that keeps your original</li>
       </ul>
     </div>
     <div class="price-card featured reveal" data-delay="1">
-      <p class="price-plan">Pholio+ Annual</p>
+      <p class="price-plan">Pholio Pro Yearly</p>
       <p class="price-amount">$19.99<small>/year</small></p>
       <p class="price-note">7-day free trial</p>
       <ul class="price-features">
@@ -1751,28 +1769,27 @@ html.no-motion .reveal{ opacity:1; transform:none; transition:none; }
       </ul>
     </div>
     <div class="price-card reveal" data-delay="2">
-      <p class="price-plan">Lifetime</p>
-      <p class="price-amount">$39.99<small>&nbsp;once</small></p>
-      <p class="price-note">Pay once, keep forever</p>
+      <p class="price-plan">Pholio Pro Monthly</p>
+      <p class="price-amount">$3.99<small>/month</small></p>
+      <p class="price-note">Billed monthly</p>
       <ul class="price-features">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited albums</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Pholio+</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No subscription, ever</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Free</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cancel anytime</li>
       </ul>
     </div>
   </div>
-  <p class="price-disclaimer">These are launch prices and may vary by region. You pay in the app. Your photos are never behind the paywall; it only limits how many albums you can create.</p>
+  <p class="price-disclaimer">Prices are in US dollars and vary by country; the app shows yours before you pay. Subscriptions renew automatically until you cancel, and the free trial is for new subscribers. Your photos are never behind the paywall: it only limits how many albums you can create.</p>
 </section>
 
 <!-- ================= FINAL ================= -->
-<section class="final" id="get" aria-label="Join the waitlist">
+<section class="final" id="get" aria-label="Get Pholio">
   <div class="wrap">
     <img src="assets/appicon-512.png" alt="Pholio app icon" class="reveal">
     <h2 class="reveal">Every photo, <span class="nobr">in its <em>place</em>.</span></h2>
     <p class="oneliner reveal" data-delay="1">Pholio Camera is coming to the App Store. Join the waitlist to hear when it's out.</p>
-    <!-- At launch, swap this for the official linked App Store badge.
-         The form posts to a Google Apps Script web app that writes to a Sheet (MK/LandingPage/waitlist/Code.gs);
-         publish.sh refuses to ship the APPS_SCRIPT_URL placeholder. -->
+    <!-- The form posts to a Google Apps Script web app that writes to a Sheet (MK/LandingPage/waitlist/Code.gs);
+         publish.sh refuses to ship the APPS_SCRIPT_URL placeholder. At launch it gives way to the [live] badge above. -->
     <div class="wl reveal" data-delay="2" id="wl">
       <form class="wl-form" id="wlForm" action="https://script.google.com/macros/s/AKfycbxzpAz6WHz-oanq07NVN2MbaZXPYc9OIU-3RYIaD5GZNESGrRytcxxfWZmvA_q6CWwoSA/exec" method="POST" novalidate>
         <div class="wl-field">
@@ -3340,7 +3357,7 @@ const HIGHLIGHTS = [
 /* ============================================================ ANALYTICS
    Umami (script tag in <head>). Every event the page sends:
      seen-<section id>        once per visit, when that section reaches the middle of the screen
-     click-nav-waitlist       the nav's Join the waitlist button
+     click-nav-cta            the nav's button: Join the waitlist, or Download once live
      click-hero-how-it-works  the hero's See how it works button
      click-nav-link {to}      a nav section link
      waitlist-signup          the waitlist form went through (sent from WAITLIST below)
@@ -3359,7 +3376,7 @@ const track = (() => {
 })();
 
 (function initAnalytics(){
-  document.querySelector(".nav-cta")?.addEventListener("click", () => track("click-nav-waitlist"));
+  document.querySelector(".nav-cta")?.addEventListener("click", () => track("click-nav-cta"));
   document.querySelector(".hero-ctas .btn")?.addEventListener("click", () => track("click-hero-how-it-works"));
   document.querySelectorAll(".nav-links a").forEach(a =>
     a.addEventListener("click", () => track("click-nav-link", {to: a.hash.slice(1)})));
